@@ -1,19 +1,20 @@
-const moneyInput = document.getElementById('money');
-const hourlyRate = document.getElementById('hourlyRate');
-const slotNum = document.getElementById('time-slots');
-const resultArea = document.getElementById('divided-hours');
-const resultHours = document.querySelector('.resultHours');
-const calculateButton = document.getElementById('calculate');
-const copyBtn = document.querySelector('.copy-btn');
-const cleanBtn = document.querySelector('.clean-btn');
+const moneyInput = document.getElementById("money");
+const hourlyRate = document.getElementById("hourlyRate");
+const slotNum = document.getElementById("time-slots");
+const resultArea = document.getElementById("divided-hours");
+const resultHours = document.querySelector(".resultHours");
+const calculateButton = document.getElementById("calculate");
+const copyBtn = document.querySelector(".copy-btn");
+const cleanBtn = document.querySelector(".clean-btn");
+const totalResult = document.querySelector(".totalWorkedHours");
 
 const HourSplitter = function () {
   const money = moneyInput.value;
   const rate = hourlyRate.value;
   const slots = slotNum.value;
 
-  if (!money || !rate || !slots || rate <= 0 || slots <= 0) {
-    alert('Please enter valid information');
+  if (!money || +money <= 0 || !rate || !slots || rate <= 0 || slots <= 0) {
+    alert("Please enter valid information");
     return;
   }
   const hourArr = [];
@@ -29,30 +30,32 @@ const HourSplitter = function () {
     hourArr.push(slot.toFixed(2));
   }
   hourArr.push(remaining.toFixed(2));
-  resultArea.value = hourArr.join('\n');
+  resultArea.value = hourArr.join("\n");
+  totalResult.textContent = workedHours.toFixed(2);
 };
 
 const copyToClipboard = function () {
   if (!resultArea.value) return;
   navigator.clipboard.writeText(resultArea.value);
-  copyBtn.textContent = 'Copied!';
+  copyBtn.textContent = "Copied!";
   setTimeout(() => {
-    copyBtn.textContent = 'Copy to Clipboard';
+    copyBtn.textContent = "Copy to Clipboard";
   }, 4000);
 
-  moneyInput.value = '';
-  hourlyRate.value = '';
-  slotNum.value = '';
+  moneyInput.value = "";
+  hourlyRate.value = "";
+  slotNum.value = "";
 };
 
 const cleanUI = function () {
-  resultArea.value = '';
-  moneyInput.value = '';
-  hourlyRate.value = '';
-  slotNum.value = '';
-  resultHours.textContent = '';
+  resultArea.value = "";
+  moneyInput.value = "";
+  hourlyRate.value = "";
+  slotNum.value = "";
+  resultHours.textContent = "";
+  totalResult.textContent = 0;
 };
 
-calculateButton.addEventListener('click', HourSplitter);
-copyBtn.addEventListener('click', copyToClipboard);
-cleanBtn.addEventListener('click', cleanUI);
+calculateButton.addEventListener("click", HourSplitter);
+copyBtn.addEventListener("click", copyToClipboard);
+cleanBtn.addEventListener("click", cleanUI);
