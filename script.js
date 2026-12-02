@@ -2,7 +2,6 @@ const moneyInput = document.getElementById("money");
 const hourlyRate = document.getElementById("hourlyRate");
 const slotNum = document.getElementById("time-slots");
 const resultArea = document.getElementById("divided-hours");
-const resultHours = document.querySelector(".resultHours");
 const calculateButton = document.getElementById("calculate");
 const copyBtn = document.querySelector(".copy-btn");
 const cleanBtn = document.querySelector(".clean-btn");
@@ -19,7 +18,6 @@ const HourSplitter = function () {
   }
   const hourArr = [];
   let workedHours = +moneyInput.value / +hourlyRate.value;
-  resultHours.textContent = `You Worked: ${workedHours.toFixed(2)} h`;
   let remaining = workedHours;
   let divider = +slotNum.value;
   while (hourArr.length < +slotNum.value - 1) {
@@ -52,7 +50,6 @@ const cleanUI = function () {
   moneyInput.value = "";
   hourlyRate.value = "";
   slotNum.value = "";
-  resultHours.textContent = "";
   totalResult.textContent = 0;
 };
 
